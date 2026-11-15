@@ -1,4 +1,4 @@
-# 📱 User Guide — Personal Expense Tracker Mobile App (v6.1.11)
+# 📱 User Guide — Personal Expense Tracker Mobile App (v6.1.22)
 
 Welcome to the **Personal Expense Tracker** Android mobile application! This guide provides a detailed walkthrough of all features, themes, multi-currency settings, date preferences, transaction editing, recurring schedules, financial planning tools, and backup/restore workflows.
 
@@ -39,19 +39,18 @@ The bottom navigation bar provides 1-tap access to 5 primary screens:
 | **Transactions** | 🧾 | Full transaction ledger with search, segmented filters, in-app editing (`✏️`), Voice Quick Add (`🎙️`), and Top Bar menu (`⋮`). |
 | **Categories** | 🏷️ | Manage Income & Expense categories, color badges, and savings goal indicators. |
 | **Stats** | 📈 | Daily average spend, 6-Month Cash Flow Trend chart, financial health pulse, top expense, and category breakdowns. |
-| **Advance** | ⚙️ | Bank Statement Importer, Financial Planning tools (Debts, Rules, Shared Splits, Goals, Reports, Trash, Duplicate Cleanup), CSV/SQL Backup/Restore. |
+| **Advance** | ⚙️ | Bank Statement Importer, Financial Planning tools (Debts, Rules, Shared Splits, Goals, Reports, Trash, Duplicate Cleanup), CSV/SQL/JSON Backup/Restore. |
 
 ---
 
-## 🚀 1. First-Launch Setup & Sample Data Reminder
+## 🚀 1. Clean First-Launch Experience & Onboarding
 
 When installing the app for the first time:
-- **Pre-Loaded Showcase Data**: 4 sample demo transactions (*Salary, House Rent, Groceries, Dinner*) are added so you can immediately see charts, statistics, and category distributions in action.
-- **Top Bar Notification**: The notification bell alerts you with a *"Sample Demo Data Loaded"* notice.
-- **Dashboard Banner**: An eye-catching reminder card at the top of the Dashboard prompts you:
-  - **`Delete Dummy Data`**: 1-tap action with a confirmation dialog that deletes all 4 demo transactions while leaving your accounts and categories completely intact.
-  - **`Keep / Dismiss`**: Dismisses the reminder if you prefer to keep testing with sample figures.
-- **Safety Guarantee**: Existing users updating the app will **never** have their real data deleted or be shown this prompt.
+- **Clean ₹0.00 Pristine Ledger**: Starts with an authentic clean slate of ₹0.00 Net Balance, ₹0.00 Income, and ₹0.00 Expenses. No unwanted dummy transactions cluttering your financial records.
+- **Pre-Configured Categories & Accounts**: Automatically pre-seeds 18 standard expense/income categories (*Food, Rent, Salary, Utilities, etc.*) and 6 foundational zero-balance accounts (*Cash, Checking, Savings, Credit Card, Digital Wallet, Investment*) so you can start logging immediately.
+- **On-Demand Demo Data (Optional)**: If you want to preview charts, trends, and statistics before adding your own data, sample showcase transactions can be loaded on-demand anytime from Settings.
+- **Multi-OEM Background & Autostart Optimization**: Tailored instructions for Xiaomi, Samsung, OnePlus, Oppo, Realme, Vivo, and Huawei to ensure seamless notification capture and persistent home screen widget updates.
+- **Safety Guarantee**: Existing users updating the app will **never** have their real data overwritten or modified.
 
 ---
 
@@ -60,12 +59,22 @@ When installing the app for the first time:
 Tap the **✨ Total Net Balance Hero Card** or **Accounts Quick Action** on the Dashboard:
 - **Total Net Worth Overview**: Calculates your aggregate liquid wealth and net cash across all active bank, wallet, and investment accounts.
 - **Add Account**: Tap the **`+ Add Account`** button to create a new account:
-  - Specify the Account Name (*e.g., HDFC Salary, SBI Savings, Cash Wallet, Zerodha Demat*).
-  - Select Account Type (*Checking, Savings, Credit Card, Cash, Digital Wallet, Investment*).
-  - Enter the Opening Balance (in ₹, $, €, etc.).
-  - Specify the Financial Institution (*e.g., HDFC Bank, Physical Cash*).
-- **Edit Account (`✏️`)**: Tap the edit pencil icon on any account card to modify the name, account type, bank institution, or adjust the balance.
-- **Delete Account (`🗑️`)**: Delete unused or closed accounts with confirmation protection. Linked transactions remain safely archived.
+  - **Account Name**: Name your account (*e.g., HDFC Salary, SBI Savings, Zerodha Demat, ICICI Credit Card*).
+  - **Account Type Dropdown**: Clean, compact grouped dropdown to select your account classification:
+    - **Banking & Cash**: `Savings`, `Checking`, `Cash`, `Digital Wallet`
+    - **Savings & Deposits**: `Fixed Deposit (FD)`, `Emergency Fund`
+    - **Investments & Wealth**: `Stocks / Demat`, `Mutual Funds`, `Retirement (EPF/NPS)`, `Crypto`, `Gold / Metals`
+    - **Loans & Credit (Debts)**: `Credit Card`, `Personal Loan`, `Home Loan`, `Auto Loan`
+    - **Custom**: Type any custom account type (*e.g., Chit Fund, Sinking Fund*).
+  - **Asset vs Liability Indicator**: Live feedback badge indicating whether the account is an **Asset** (adds to Net Worth) or **Liability / Debt** (deducted from Net Worth).
+  - **Starting Balance (Editable at Creation)**: Enter the opening balance when creating a new account.
+- **Edit Account (`✏️`)**: Tap the edit pencil icon on any account card to modify the name, account type, or financial institution. When editing an existing account, the balance field is **read-only** and displays the live balance calculated automatically from logged transactions.
+- **Inter-Account Transfer**: Tap **`Transfer`** on the Accounts screen to move funds between accounts (*e.g., Checking ➔ Savings, or Checking ➔ Credit Card to pay it down*):
+  - **Source & Destination Dropdowns**: Select origin and destination accounts.
+  - **Amount & Date Picker**: Specify the transfer amount and pick any date via the Material 3 Date Picker.
+  - **DR/CR Ledger Entries**: Automatically creates a paired Debit (DR) expense entry on the source account and a Credit (CR) income entry on the destination account, categorized under `Transfer` and linked with a `tr-*` UUID group prefix.
+  - **Books stay clean**: Transfers move money without counting as income or spending — they never inflate your income/expense totals, and paying down a card or loan reduces what you owe while cash advances work in reverse. Deleting, restoring, or editing one leg always applies to the whole pair.
+- **Delete Account (`🗑️`)**: Unused accounts with a ₹0 balance and no active transactions can be deleted. Accounts with active transactions or non-zero balances are protected against accidental deletion.
 
 ---
 
@@ -80,35 +89,55 @@ Tap the **✨ Total Net Balance Hero Card** or **Accounts Quick Action** on the 
 6. **Date Selection**: Tap the **Date** field to open the native **Material 3 Calendar Date Picker**. Select any past or current date with 1 tap (no manual date text typing required).
 7. *(Optional)* Choose a **Repeat / Schedule** frequency (**One-time**, **Daily**, **Weekly**, **Monthly**, **Yearly**).
 8. Enter an optional **Note / Description** (*e.g., Swiggy Lunch, House Rent*).
-9. Tap **`Save Transaction`**.
+9. **🧾 Tax Deductible Toggle**: Switch on **Tax Deductible** if the expense qualifies for income tax deductions (*e.g., Section 80C PF/ELSS, Section 80D health insurance, HRA rent, or business expense*). A distinct `🧾 Tax` badge will appear on the transaction in the ledger, and it will be aggregated in the **Tax Deductions Summary** report and PDF export.
+10. Tap **`Save Transaction`**.
 
 ### Voice Quick Add (`🎙️`)
 1. On the Add/Edit Transaction sheet, tap the **Microphone (`🎙️`)** icon.
 2. Speak your expense naturally (*e.g., "Spent 250 rupees on groceries at D-Mart"*).
 3. The speech parser auto-fills the amount, transaction type, and description!
 
-### In-App Editing (`✏️`)
-1. On the Dashboard or Transactions screen, tap any transaction card or tap the **Edit Pencil (`✏️`)** icon.
-2. Modify any field—including changing the date with the Material 3 Date Picker—and tap **`Update Transaction`**.
+### In-App Editing (`✏️`), Search & Ledger Pagination
+1. **Search & Filters**: On the Transactions screen, search by note/description or filter by Category, Account, and Type (*All, Expense, Income, Recurring*).
+2. **3-Row Transaction Cards**: Clean layout displaying:
+   - **Line 1**: Icon + Merchant/Description + Amount
+   - **Line 2**: Category, Account, and Tax Badges
+   - **Line 3**: Transaction Date on left | Edit (`✏️`) & Delete (`🗑️`) action buttons on right.
+3. **Custom Page Size & Ledger Pagination**: Customize the page size in **Settings** (*10, 20, 50, 100, or All*). Use the bottom pagination control bar (*Prev, Next, Page X of Y*) to browse transactions smoothly.
 
 ---
 
-## 💳 4. Financial Planning & Management Tools
+## 💳 4. Financial Planning & Accounting Tools (Advance Tools)
 
-Access these modules under **Advance Tools**:
+Access these modules under the **Advance** tab:
 
-- 💳 **Debt Payoff Planner**: Track outstanding loan principals, APR interest rates, due days, Avalanche vs. Snowball payoff strategy simulators, and record EMI repayments using the integrated date picker.
-- ⚡ **Automated Transaction Rules**: Manage RegEx/substring pattern matching against transaction notes or merchant names to auto-assign categories and tags.
-- 👥 **Group Shared Expenses**: Track split shares across friends, per-person balances, single split settlements, and bulk person settlements.
-- 🎯 **Savings Goals & Sinking Funds**: Sinking fund targets, progress percentage bars, target dates selected via date picker, and deposit contributions.
-- 📊 **Accounting Financial Statements**: Tabbed formal statements: **Balance Sheet** ($Assets = Liabilities + Equity$), **Profit & Loss Statement**, **Statement of Cash Flows**, **Double-Entry Trial Balance**, **Tax Deductions Summary**, and **Export A4 PDF Report**.
-- 🔔 **Notifications & Alerts**: Top-bar notification bell drawer tracking budget thresholds, bill due alerts, and sample data notices. Features 1-tap dummy data cleanup, individual alert dismissal (`✕`), and a top-bar **Clear All** action.
-- 🗑️ **Trash Bin Recovery**: View soft-deleted transactions (`deleted_at`), restore them, or permanently purge them.
+### A. Bank Statement Import
+- **Bank CSV Statement Importer**: Automate transaction logging by importing bank CSV statement files with intelligent duplicate skipping and exclusion rules.
+
+### B. Financial Planning Tools
+- 🎯 **Monthly Category Budgets**: Set spending caps, customize budget amounts, and track monthly spending progress per category.
+- 🎯 **Savings Goals & Sinking Funds**: Sinking fund targets, real-time progress percentage bars, target dates selected via date picker, category binding (`is_savings = 1`), deposit contributions, **Achieved 🏆** badges, remaining target calculations, **Goal Deposit History (`📋`)** viewer (to inspect all contributions, dates, accounts, and amounts for a specific goal), full-width side-by-side action bar (`📋 History` & `+ Contribute`), and full **Goal Editing (`✏️`)** support.
+- 💳 **Debt Payoff Planner**: Track outstanding loan principals, APR interest rates, due days, full-width Avalanche vs. Snowball payoff strategy selector with clear APR% and speed captions, and record EMI repayments using the integrated date picker. Each payment is split into its interest part (a real expense) and its principal part (cash moved against the loan, not an expense), so expenses are never overstated.
+- 👥 **Group Shared Expenses**: Track split shares across friends, per-person pending balances, `👥 Split` transaction item badges, filtered expense transaction picker, single split settlements, and bulk person settlements. Reimbursements offset the original spend (they reduce that category's cost) instead of counting as income, and deleting or editing entries keeps every balance consistent.
+
+### C. Accounting Tools
+- 📊 **Accounting Financial Statements**: Tabbed formal statements: **Balance Sheet** ($Assets = Liabilities + Equity$), **Profit & Loss Statement** (internal transfers, reimbursements, and debt-principal moves excluded), **Statement of Cash Flows**, **Double-Entry Trial Balance (5 Pillars)** — now backed by a real per-account ledger check instead of a forced balance — **Tax Deductions Summary** *(see [Tax Deductions Guide](TAX_DEDUCTIONS_GUIDE.md))*, and **Export A4 PDF Report**. Statements feature aligned 2-line layouts for clear figure presentation.
+- 🏦 **Accounts & Net Worth**: Full CRUD support for accounts (*Checking, Savings, Credit Card, Cash, Digital Wallet, Investment*) with live balance calculation and a unified Net Worth summary.
+- 🔄 **Reconcile Dr/Cr Account Balances Tool**: User-triggered audit program in Advance Tools that calculates exact net Dr/Cr flows for each account, updates account balances in SQLite, and performs full database integrity checks.
+- ⚡ **Automated Transaction Rules (Inclusion & Exclusion)**:
+  - **Inclusion Rules (`📥 Include`)**: Match keywords or patterns (comma-separated like `Swiggy, Zomato, Uber` or regex) in notes or merchant names to auto-assign Category, Account, and Tags.
+  - **Negative Matching (`Except when...`)**: Add optional negative filters (e.g. `Refund, Failed, Cancelled`) to prevent miscategorization when those words appear.
+  - **Exclusion Rules (`🚫 Exclude`)**: Automatically skip and ignore unwanted transactions (e.g. `OTP, Interest, Reversal, Spam`) during SMS reading, push notification alerts, and CSV/bank statement imports.
+  - **Skipped Transaction Alerts**: Whenever an exclusion rule drops a transaction, an in-app alert is sent to **Notifications & Alerts** detailing the merchant name, amount, and the matched rule pattern.
+  - **Filter Views & Bulk Apply**: Use top chips to filter rules by **`All`**, **`📥 Include`**, or **`🚫 Exclude`**. Tap **`Apply Inclusion Rules to All`** to categorize all existing records retroactively.
+
+### D. Data Maintenance & Cleanup
 - 🧹 **Duplicate Transactions Cleanup**: Scan your ledger for redundant or duplicate transactions with customizable matching rules:
   - **Exact Match**: Matches records having identical Date, Amount, Type, and Note.
   - **Date & Amount**: Matches records having the same Date and Amount (regardless of variations in merchant descriptions).
   - **Interactive Selection**: Review grouped duplicates with clear badges for the *Original (Oldest)* record vs *Copies*. Use quick buttons (**Keep Oldest**, **Keep Newest**, **All**, **Clear**) or toggle checkboxes per transaction.
   - **Safe Deletion & Confirmation**: Requires confirmation showing the total count and monetary amount before soft-deleting items into the Trash Bin and adjusting linked account balances. Recover anytime from the Trash Bin shortcut.
+- 🗑️ **Trash Bin Recovery**: View soft-deleted transactions (`deleted_at`), restore them, or permanently purge them.
 
 ---
 
@@ -125,24 +154,43 @@ Access these modules under **Advance Tools**:
 
 ---
 
-## 🎨 6. Settings, Themes, Demo Data & Clear Data
+## 🎨 6. Settings & System Preferences
 
-In **Settings**:
-- **Color Theme Presets**: Choose from 5 custom Material 3 color schemes (*Indigo Royal, Emerald Mint, Ocean Sapphire, Sunset Rose, Midnight Gold*).
-- **Multi-Currency Symbol**: Select **`₹`**, **`$`**, **`€`**, **`£`**, **`¥`**, **`A$`**.
-- **Financial Year Start Month**: Choose April 1 for Indian FY (Apr-Mar) or Jan 1 for Calendar Year.
-- **⚡ Load Sample Demo Data**: Load sample accounts, transactions, debts, goals, rules, and notifications.
-- **🗑️ Delete All Application Data**: Clear all database tables with confirmation.
+Settings are organized into 6 structured functional sections:
 
----
+### 1. Appearance & Theming
+- **Color Theme Presets**: Choose an app theme color scheme (*Emerald Mint, Royal Indigo, Warm Amber, Rose Blossom*).
 
-## 👨‍💻 About & Developer Information
+### 2. General & Regional Preferences
+- **Currency Symbol**: Select your currency (**`₹`**, **`$`**, **`€`**, **`£`**, **`¥`**, **`A$`**).
+- **Date Display Format**: Choose how dates appear across the app (*DD/MM/YYYY*, *MM/DD/YYYY*, or *DD MMM, YYYY*).
+- **Financial Year Start Month**: Choose April 1 for Indian FY (Apr-Mar) or Jan 1 for Calendar Year (Jan-Dec).
+- **Transactions Page Size**: Set default ledger items per page (*10, 20, 50, 100, or All (No Pagination)*).
 
-Viewable inside the app under **Settings $\to$ About & Developer Info**:
-- **App Version**: 6.1.11 (Code: 6111)
-- **Developer**: Vipul Verulkar
-- **Location**: India 🇮🇳
-- **Contact Email**: `vipulverulkar@gmail.com`
+### 3. Automation & Device Optimization
+- **Bank Notification Access**: Real-time UPI & bank SMS/push alert detection with live listener status and Google Play compliant disclosure.
+- **Multi-OEM Background & Battery Optimization**: Native hardware detection for Samsung (One UI), Xiaomi/Redmi/POCO (MIUI/HyperOS), OnePlus/Oppo/Realme (ColorOS), Vivo/iQOO, and Huawei with tailored step-by-step guidance and 1-tap shortcuts to keep bank notification listeners alive.
+
+### 4. Security & App Lock
+- **Screen Unlock / Biometric Lock**: Secure session lock requiring device lock (PIN, pattern, fingerprint, face) on app open.
+
+### 5. Backup & Data Management
+- **Export CSV**: Saves your transaction history as a clean, portable CSV spreadsheet (`expense_tracker_backup_YYYY-MM-DD.csv`).
+- **Export SQL**: Generates a complete SQLite database backup dump (`expense_tracker_backup_YYYY-MM-DD.sql`) covering Categories, Accounts (with opening balances), Transactions, Budgets, and Schedules.
+- **Export JSON**: Generates a full-fidelity JSON backup (`expense_tracker_backup_YYYY-MM-DD.json`) covering Categories, Accounts with balances *and* opening balances, Transactions with full linkage, Budgets, and Schedules — the most complete portable format.
+- **Restore Backup (CSV / SQL / JSON)**: Pick any backup file from your device storage (or paste its text). Restores are point-in-time: the current ledger is replaced by the backup exactly as it was, so newer transactions never get stranded against old balances. Imports run atomically with backward-compatible SQL sanitization for older dumps.
+- **Weekly Backup Reminder**: The Dashboard checks once per launch and posts one "Weekly Backup Reminder" in-app notification when no CSV/SQL/JSON export exists in the last 7 days; a fresh export clears it for another 7 days.
+- **Sample Demo & Stress Testing**:
+  - **⚡ Load Sample Demo Data**: Load sample accounts, transactions, debts, goals, rules, and notifications on demand.
+  - **🚀 Bulk Load Test (10,000 Txns)**: Atomic benchmark generator stress testing Room SQLite and Compose rendering.
+- **Danger Zone**:
+  - **🗑️ Delete All Application Data**: Clear all database tables with confirmation, restoring a clean ₹0.00 slate with standard categories.
+
+### 6. About & Compliance
+- **App Version**: Version 6.1 (Companion v6.1.22)
+- **Developer Information**: Vipul Verulkar, India 🇮🇳 (`vipulverulkar@gmail.com`)
+- **100% Offline Data Safety**: Zero network transmission, zero cloud tracking, local-only storage.
+- **Privacy & Compliance Policy**: In-app policy viewer.
 
 ---
 
