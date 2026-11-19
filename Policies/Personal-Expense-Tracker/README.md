@@ -1,4 +1,4 @@
-# Personal Expense Tracker — Android Mobile App (v6.1.22)
+# Personal Expense Tracker — Android Mobile App (v6.1.26)
 
 A lightweight, user-friendly, and modern Android mobile application built using Google's **Modern Android Development (MAD)** architecture.
 
@@ -8,15 +8,15 @@ A lightweight, user-friendly, and modern Android mobile application built using 
 
 | Dashboard | Transactions | Categories |
 | :---: | :---: | :---: |
-| ![Dashboard Screen](screenshot/dashboard.png) | ![Transactions Screen](screenshot/transactions.png) | ![Categories Screen](screenshot/categories.png) |
+| ![Dashboard Screen](screenshot/01_Dashboard.jpg) | ![Transactions Screen](screenshot/03_Transactions.jpg) | ![Categories Screen](screenshot/04_Categories.jpg) |
 
 | Statistics & Analytics | Advance Tools | Settings & Themes |
 | :---: | :---: | :---: |
-| ![Statistics Screen](screenshot/stats.png) | ![Advance Tools Screen](screenshot/advance.png) | ![Settings Screen](screenshot/settings.png) |
+| ![Statistics Screen](screenshot/05_Stats.jpg) | ![Advance Tools Screen](screenshot/08_Advance_tools.jpg) | ![Settings Screen](screenshot/11_Settings.jpg) |
 
 | Accounts & Net Worth | Notifications & Alerts |
 | :---: | :---: |
-| ![Accounts & Net Worth Screen](screenshot/accounts.png) | ![Notifications & Alerts Screen](screenshot/notifications.png) |
+| *Screenshot not yet captured* | *Screenshot not yet captured* |
 
 ---
 
@@ -75,7 +75,7 @@ A lightweight, user-friendly, and modern Android mobile application built using 
 
 ## 👨‍💻 Developer Information & Legal
 
-- **App Version**: 6.1.22 (Code: 6122)
+- **App Version**: 6.1.26 (Code: 6126)
 - **Developer Name**: Vipul Verulkar
 - **Location**: India 🇮🇳
 - **Contact Email**: `vipulverulkar@gmail.com`

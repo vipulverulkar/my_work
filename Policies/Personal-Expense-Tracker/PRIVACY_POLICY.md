@@ -3,7 +3,7 @@
 **Effective & Last Updated**: November 6, 2026  
 **Application**: Personal Expense Tracker  
 **Package Name (Application ID)**: `com.personalexpensetracker` (Internal Namespace: `com.expensetracker.mobile`)  
-**Current Version**: 6.1.22 (versionCode: 6122)  
+**Current Version**: 6.1.26 (versionCode: 6126)  
 **Developer**: Vipul Verulkar  
 **Contact Email**: `vipulverulkar@gmail.com`  
 **Location**: India 🇮🇳  

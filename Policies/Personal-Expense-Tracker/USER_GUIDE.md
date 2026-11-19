@@ -1,4 +1,4 @@
-# 📱 User Guide — Personal Expense Tracker Mobile App (v6.1.22)
+# 📱 User Guide — Personal Expense Tracker Mobile App (v6.1.26)
 
 Welcome to the **Personal Expense Tracker** Android mobile application! This guide provides a detailed walkthrough of all features, themes, multi-currency settings, date preferences, transaction editing, recurring schedules, financial planning tools, and backup/restore workflows.
 
@@ -17,15 +17,15 @@ Welcome to the **Personal Expense Tracker** Android mobile application! This gui
 
 | Dashboard | Transactions | Categories |
 | :---: | :---: | :---: |
-| ![Dashboard Screen](screenshot/dashboard.png) | ![Transactions Screen](screenshot/transactions.png) | ![Categories Screen](screenshot/categories.png) |
+| ![Dashboard Screen](screenshot/01_Dashboard.jpg) | ![Transactions Screen](screenshot/03_Transactions.jpg) | ![Categories Screen](screenshot/04_Categories.jpg) |
 
 | Statistics & Analytics | Advance Tools | Settings & Themes |
 | :---: | :---: | :---: |
-| ![Statistics Screen](screenshot/stats.png) | ![Advance Tools Screen](screenshot/advance.png) | ![Settings Screen](screenshot/settings.png) |
+| ![Statistics Screen](screenshot/05_Stats.jpg) | ![Advance Tools Screen](screenshot/08_Advance_tools.jpg) | ![Settings Screen](screenshot/11_Settings.jpg) |
 
 | Accounts & Net Worth | Notifications & Alerts |
 | :---: | :---: |
-| ![Accounts & Net Worth Screen](screenshot/accounts.png) | ![Notifications & Alerts Screen](screenshot/notifications.png) |
+| *Screenshot not yet captured* | *Screenshot not yet captured* |
 
 ---
 
@@ -187,7 +187,7 @@ Settings are organized into 6 structured functional sections:
   - **🗑️ Delete All Application Data**: Clear all database tables with confirmation, restoring a clean ₹0.00 slate with standard categories.
 
 ### 6. About & Compliance
-- **App Version**: Version 6.1 (Companion v6.1.22)
+- **App Version**: Version 6.1 (Companion v6.1.26)
 - **Developer Information**: Vipul Verulkar, India 🇮🇳 (`vipulverulkar@gmail.com`)
 - **100% Offline Data Safety**: Zero network transmission, zero cloud tracking, local-only storage.
 - **Privacy & Compliance Policy**: In-app policy viewer.
