@@ -1,7 +1,7 @@
 # Privacy Policy for BakersNest
 
 **Effective Date:** November 14, 2026
-**Last Updated:** November 14, 2026
+**Last Updated:** November 30, 2026
 
 This Privacy Policy describes how **BakersNest** ("we", "us", or "our") handles information when you use the BakersNest mobile application (the "Application"). BakersNest is an offline-first bakery point-of-sale and order-management tool for small bakeries and home bakers.
 
@@ -44,10 +44,14 @@ No information is transmitted to us. There is no sync, cloud backup, crash repor
 | Permission | Purpose | How it is used |
 |---|---|---|
 | `READ_CONTACTS` | Let you pick **one** contact from your phonebook to pre-fill a customer's name and phone number | Used only when you tap "Import Phonebook"; the system contact picker opens and only the contact **you select** is read. Contact lists are never read in bulk, never stored beyond the customer record you create, and never transmitted by us. |
+| `POST_NOTIFICATIONS` (Android 13+) | Show the optional morning **delivery-day reminder** listing that day's orders | Requested only when you turn on *Delivery reminders* in Settings. Notifications are created on your device from your own order data; there is no push server and nothing is sent to us. |
+| `USE_BIOMETRIC` (`USE_FINGERPRINT` on older Android) | Optional **App Lock** (fingerprint, face or device PIN) | Used only if you turn on App Lock. Android handles the check; the Application never sees or stores your fingerprint, face data or PIN. |
 
-You can grant or revoke this permission at any time in your device Settings. The Application works fully without it (you can type customer details manually).
+You can grant or revoke these permissions at any time in your device Settings. The Application works fully without them (you can type customer details manually, and reminders and App Lock are optional).
 
-No other sensitive permissions are used. The Application does not access location, camera, microphone, SMS, call logs, or nearby devices, and does not run background services, alarms, or notifications.
+No other sensitive permissions are used. The Application does not access location, camera, microphone, SMS, call logs, or nearby devices.
+
+**Background work (optional, off by default):** if you turn them on, the Application uses Android's WorkManager to run two scheduled jobs on your device: a **daily automatic backup** that writes a backup file into a folder you choose, and the **delivery-day reminder** notification described above. Both work entirely offline and send nothing to us. Turning them off in Settings cancels them.
 
 ---
 
@@ -55,6 +59,7 @@ No other sensitive permissions are used. The Application does not access locatio
 
 - **WhatsApp / WhatsApp Business (Meta):** Tapping a WhatsApp button opens the official WhatsApp app on your device with a pre-filled message (order receipt, status update, payment reminder, or greeting). The message content is transferred **directly on your device** from BakersNest to WhatsApp at your explicit tap. Meta's handling of that content is governed by [WhatsApp's Privacy Policy](https://www.whatsapp.com/legal/privacy-policy). We receive nothing.
 - **Phone dialer:** Tapping a call button opens your device's dialer with the customer's number. No call data is collected.
+- **Google Play In-App Review:** About once a month, the Application may ask Google Play to show its rating dialog. If you choose to leave a rating or review, it is submitted by Google Play under your Google account and governed by [Google's Privacy Policy](https://policies.google.com/privacy). The Application never sees whether you rated it or what you wrote, and sends none of your bakery data to Google. Tapping **Rate us on Google Play** in Settings simply opens the Play Store listing.
 - **No other third parties:** No ads, analytics, crash reporters, social SDKs, payment processors, or cloud providers are integrated.
 
 ---
