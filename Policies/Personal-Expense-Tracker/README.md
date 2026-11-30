@@ -1,4 +1,4 @@
-# Personal Expense Tracker — Android Mobile App (v6.1.26)
+# Personal Expense Tracker — Android Mobile App (v6.1.32)
 
 A lightweight, user-friendly, and modern Android mobile application built using Google's **Modern Android Development (MAD)** architecture.
 
@@ -22,7 +22,7 @@ A lightweight, user-friendly, and modern Android mobile application built using 
 
 ## 🌟 Key Features
 
-- **100% Offline & Privacy-Focused**: Embedded **Jetpack Room (SQLite)** database (v7) with transparent **SQLCipher AES-256 Encryption-at-Rest** and hardware-backed Android Keystore keys.
+- **100% Offline & Privacy-Focused**: Embedded **Jetpack Room (SQLite)** database (v9) with transparent **SQLCipher AES-256 Encryption-at-Rest** and hardware-backed Android Keystore keys.
 - **Biometric Security & Session App Lock**: Secure your financial data with Fingerprint / Face / PIN Unlock; once authenticated, the app remains unlocked across all screens and lifecycle transitions for the entire active session.
 - **Glance Home Screen App Widget**: Home screen widget (`androidx.glance:glance-appwidget`) displaying live Net Worth overview and 1-tap app launch shortcut.
 - **Modern Jetpack Compose & Material Design 3 UI**: 5 custom **Color Theme Presets** (*Indigo Royal, Emerald Mint, Ocean Sapphire, Sunset Rose, Midnight Gold*).
@@ -52,6 +52,8 @@ A lightweight, user-friendly, and modern Android mobile application built using 
 - **Data & Demo Management**:
   - **⚡ Load Sample Demo Data**: Load realistic demo data across all modules with 1 tap.
   - **🗑️ Delete All Application Data**: Safely wipe all database tables locally.
+- **Tablets, Foldables & Chromebooks**: Navigation rail on wide screens, state kept across rotation and fold/unfold, installable without telephony hardware.
+- **Recurring Schedules per Account**: Each repeat posts to the account it was created with.
 
 ---
 
@@ -69,13 +71,13 @@ A lightweight, user-friendly, and modern Android mobile application built using 
 - **Architecture**: Modern Android Development (MAD) with Jetpack Compose, Material 3, Clean Architecture, Repository Pattern, and Kotlin Coroutines/Flows.
 - **Minimum SDK**: Android 8.0 (API level 26)
 - **Target / Compile SDK**: Android 16 / 17 (API level 36)
-- **Database**: Room 2.8.5 (SQLite v7) with transparent SQLCipher AES-256 encryption at rest.
+- **Database**: Room 2.8.5 (SQLite v9) with transparent SQLCipher AES-256 encryption at rest.
 
 ---
 
 ## 👨‍💻 Developer Information & Legal
 
-- **App Version**: 6.1.26 (Code: 6126)
+- **App Version**: 6.1.32 (Code: 6132)
 - **Developer Name**: Vipul Verulkar
 - **Location**: India 🇮🇳
 - **Contact Email**: `vipulverulkar@gmail.com`

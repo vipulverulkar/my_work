@@ -1,9 +1,9 @@
 # Privacy Policy for Personal Expense Tracker
 
-**Effective & Last Updated**: November 6, 2026  
+**Effective & Last Updated**: November 30, 2026  
 **Application**: Personal Expense Tracker  
 **Package Name (Application ID)**: `com.personalexpensetracker` (Internal Namespace: `com.expensetracker.mobile`)  
-**Current Version**: 6.1.26 (versionCode: 6126)  
+**Current Version**: 6.1.32 (versionCode: 6132)  
 **Developer**: Vipul Verulkar  
 **Contact Email**: `vipulverulkar@gmail.com`  
 **Location**: India 🇮🇳  
@@ -51,13 +51,17 @@ The Application uses only the minimal set of Android system permissions strictly
 - **Direct Sideload Build (`sideload` flavor)**:
   - Maintained strictly for users who choose to download the standalone APK from GitHub/F-Droid. When granted by the user, SMS messages from recognized banks are parsed **100% locally in-memory**.
 
+### E. Google Play Rating Prompt (no data sent)
+- Occasionally (at most once a month, never in the first week, and never again once you rate or decline), the app shows an in-app invitation to rate it on Google Play. If you tap *Rate on Google Play*, the app opens the **external** Google Play app (or your browser) to this app's listing via a standard Android intent. The app itself sends no data — it only hands off to another app you already have. No personal or financial data is included in that hand-off. Declining is remembered locally.
+
 ---
 
 ## 💾 3. Data Storage, Security & Encryption-at-Rest
 
 - **SQLCipher AES-256 Encryption**: All local SQLite database files (`/data/data/com.expensetracker.mobile/databases/`) are encrypted at rest using AES-256 via SQLCipher, secured by cryptographic keys managed by Android's hardware-backed Keystore.
-- **Scoped Storage Access Framework (SAF)**: Backup exports (CSV spreadsheets, SQL dump scripts, and PDF financial statements) are generated only upon explicit user request and saved solely to the directory chosen by the user through Android's system Document Picker. The app does not request broad `MANAGE_EXTERNAL_STORAGE` or legacy `WRITE_EXTERNAL_STORAGE` permissions.
-- **No Cloud Syncing**: There are no background sync tasks, cloud databases, or remote endpoints.
+- **Scoped Storage Access Framework (SAF)**: Backups and exports — CSV spreadsheets, SQL dump scripts, PDF financial statements, and password-encrypted (`.etbk`, AES-256-GCM) full backups — are written only to a location you choose through Android's system Document Picker. The app does not request broad `MANAGE_EXTERNAL_STORAGE` or legacy `WRITE_EXTERNAL_STORAGE` permissions.
+- **Optional Automatic Weekly Backup**: If you turn this on, you grant the app **one** folder through the system Document Picker and set a backup password once. The app then writes an **encrypted** `.etbk` backup to that folder about once a week, only when you open the app (there is no background processing or scheduling service). It keeps the most recent few backups and removes older ones. Turning it off removes the folder access and the stored password. The backup password is encrypted with a **hardware-backed Android Keystore** key before it is stored and is never kept in plain text or transmitted anywhere.
+- **No App-Driven Cloud Syncing**: The app has no background sync tasks, cloud databases, or remote endpoints, and transmits nothing itself. If you deliberately choose a cloud-backed folder (for example Google Drive) as your backup destination, your backup files are placed there by your own device/account at your direction, and their handling is then governed by that provider's terms — not by this app.
 
 ---
 
@@ -66,7 +70,7 @@ The Application uses only the minimal set of Android system permissions strictly
 You retain complete and unfettered ownership of your financial records:
 
 - **Data Retention**: Your records remain stored locally on your device for as long as you keep the Application installed, or until you choose to delete them.
-- **Data Portability (GDPR Article 20 / DPDP)**: You can export all your transactions, accounts, and categories to open CSV spreadsheets or SQL scripts at any time via **Advance Tools ➔ Data Management** or **Settings ➔ Export Backup**.
+- **Data Portability (GDPR Article 20 / DPDP)**: You can export all your transactions, accounts, and categories at any time via **Advance Tools ➔ Data Management** or **Settings ➔ Backup** — as open CSV spreadsheets or SQL scripts, as a password-encrypted `.etbk` full backup, or through the optional automatic weekly backup described in Section 3.
 - **1-Tap Complete Erasure (GDPR Article 17 / Right to be Forgotten)**: You can permanently wipe all accounts, transactions, categories, and settings from your device at any time by navigating to **Settings ➔ Danger Zone ➔ Delete All Application Data**. This immediately purges the encrypted SQLite database file.
 - **Application Uninstall**: Uninstalling the Application through Android OS settings automatically and permanently deletes all internal database files and cryptographic key references from your device.
 
