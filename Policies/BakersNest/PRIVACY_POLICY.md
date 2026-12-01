@@ -1,7 +1,7 @@
 # Privacy Policy for BakersNest
 
 **Effective Date:** November 14, 2026
-**Last Updated:** November 30, 2026
+**Last Updated:** December 1, 2026
 
 This Privacy Policy describes how **BakersNest** ("we", "us", or "our") handles information when you use the BakersNest mobile application (the "Application"). BakersNest is an offline-first bakery point-of-sale and order-management tool for small bakeries and home bakers.
 
@@ -43,11 +43,12 @@ No information is transmitted to us. There is no sync, cloud backup, crash repor
 
 | Permission | Purpose | How it is used |
 |---|---|---|
-| `READ_CONTACTS` | Let you pick **one** contact from your phonebook to pre-fill a customer's name and phone number | Used only when you tap "Import Phonebook"; the system contact picker opens and only the contact **you select** is read. Contact lists are never read in bulk, never stored beyond the customer record you create, and never transmitted by us. |
 | `POST_NOTIFICATIONS` (Android 13+) | Show the optional morning **delivery-day reminder** listing that day's orders | Requested only when you turn on *Delivery reminders* in Settings. Notifications are created on your device from your own order data; there is no push server and nothing is sent to us. |
 | `USE_BIOMETRIC` (`USE_FINGERPRINT` on older Android) | Optional **App Lock** (fingerprint, face or device PIN) | Used only if you turn on App Lock. Android handles the check; the Application never sees or stores your fingerprint, face data or PIN. |
 
-You can grant or revoke these permissions at any time in your device Settings. The Application works fully without them (you can type customer details manually, and reminders and App Lock are optional).
+You can grant or revoke these permissions at any time in your device Settings. The Application works fully without them (reminders and App Lock are optional).
+
+**Phonebook import (no permission):** the Application does **not** request access to your contacts. When you tap the phonebook button, Android's own picker opens and you choose one phone number. Android then shares only that name and number with the Application, which uses them to pre-fill the customer form. Your other contacts are never visible to the Application, and nothing is transmitted to us.
 
 No other sensitive permissions are used. The Application does not access location, camera, microphone, SMS, call logs, or nearby devices.
 

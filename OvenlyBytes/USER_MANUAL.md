@@ -1,215 +1,231 @@
-# Ovenly Bytes - Comprehensive User Manual & Operations Guide 📖🧁
+# BakersNest — Simple User Manual
 
-Welcome to **Ovenly Bytes**, your all-in-one, offline-first, hardware-encrypted Android Bakery POS and Order Tracking App! This manual provides step-by-step instructions for managing your bakery, taking orders, tracking stock, customizing branding, backing up data in SQL/CSV/JSON formats, and selecting color themes.
-
----
-
-## 📋 Table of Contents
-1. [Overview & Quick Start](#1-overview--quick-start)
-2. [Hardware Encryption & Data Security](#2-hardware-encryption--data-security)
-3. [Dashboard POS & Daily Operations](#3-dashboard-pos--daily-operations)
-4. [Taking Orders & Delivery Notice Policy](#4-taking-orders--delivery-notice-policy)
-5. [Order Status Lifecycle & WhatsApp Receipts](#5-order-status-lifecycle--whatsapp-receipts)
-6. [Order Sorting & Filtering](#6-order-sorting--filtering)
-7. [Financial Reports & Category Revenue Analytics](#7-financial-reports--category-revenue-analytics)
-8. [Menu Catalog & Custom Portion Sizes](#8-menu-catalog--custom-portion-sizes)
-9. [Inventory Stock & Low Stock Alerts](#9-inventory-stock--low-stock-alerts)
-10. [Customer Directory & CRM](#10-customer-directory--crm)
-11. [Shop Profile & Branding Settings](#11-shop-profile--branding-settings)
-12. [Database Backup & Intelligent Restore (SQL / CSV / JSON)](#12-database-backup--intelligent-restore-sql--csv--json)
-13. [12 Bakery Color Themes](#13-12-bakery-color-themes)
+Welcome to **BakersNest**! This app helps you run your bakery from your phone. You can take cake and bakery orders, keep customer names and phone numbers, send bills on WhatsApp, and see how much money you made. Everything is saved on your phone, so the app works even without internet.
 
 ---
 
-## 1. Overview & Quick Start
+## Table of Contents
 
-Ovenly Bytes is built for home bakers, artisan cake studios, and commercial bakeries to streamline order management without cloud subscription fees or internet dependency.
-
-### Key Capabilities:
-- **100% Offline Local Database**: All data is stored locally on your device using SQLite & Room.
-- **SQLCipher 256-Bit AES Encryption**: Entire database is encrypted at rest using Android Keystore Master Keys (`MasterKey`).
-- **WhatsApp Integration**: Generate and send formatted receipts, invoice confirmations, baking updates, and pickup alerts in one tap.
-- **Multi-Format Backup**: Export and import data anytime in **SQL (.sql)**, **CSV (.csv)**, or **JSON (.json)** format with intelligent auto-format detection.
-- **12 Bakery Color Themes**: Choose from 12 bakery color palettes with 3-color swatch previews.
-
----
-
-## 2. Hardware Encryption & Data Security
-
-Ovenly Bytes incorporates enterprise-grade encryption to protect customer contact numbers, order finances, and bakery records:
-
-- **SQLCipher 256-Bit AES Database**: The local SQLite database file (`ovenly_bites_database.db`) is encrypted on disk.
-- **Android Keystore Hardware Key**: Cryptographic keys are generated inside the phone's Secure Element/TEE hardware.
-- **EncryptedSharedPreferences**: Shop settings and contact numbers are encrypted at rest.
-- **Android 15/16 16 KB Page Boundary Alignment**: Fully compatible with 64-bit Android 15/16 devices.
+1. [Free and Pro: which one do you need?](#1-free-and-pro-which-one-do-you-need)
+2. [Getting the app on your phone](#2-getting-the-app-on-your-phone)
+3. [First-time setup (do this once)](#3-first-time-setup-do-this-once)
+4. [Going Pro (one-time payment)](#4-going-pro-one-time-payment)
+5. [Step 1: Add your menu](#5-step-1-add-your-menu)
+6. [Step 2: Take an order](#6-step-2-take-an-order)
+7. [Step 3: Move the order through its stages](#7-step-3-move-the-order-through-its-stages)
+8. [Step 4: Send the bill on WhatsApp](#8-step-4-send-the-bill-on-whatsapp)
+9. [Step 5: Collect the remaining payment](#9-step-5-collect-the-remaining-payment)
+10. [Your customers list](#10-your-customers-list)
+11. [Your daily summary and money reports](#11-your-daily-summary-and-money-reports)
+12. [Changing colours and message words](#12-changing-colours-and-message-words)
+13. [Keeping your data safe (backup)](#13-keeping-your-data-safe-backup)
+14. [Common questions](#14-common-questions)
 
 ---
 
-## 3. Dashboard POS & Daily Operations
+## 1. Free and Pro: which one do you need?
 
-When you launch Ovenly Bytes, the **Home Dashboard** displays your key operational indicators (KPIs):
+The app comes in two options. You start with **Free**. You can move to **Pro** at any time with one single payment. There is no monthly charge.
 
-![Home Dashboard](./Screenshot/01_dashboard.png)
+| What you get | Free | Pro |
+|---|---|---|
+| New orders | 15 per month | Unlimited |
+| App colours (themes) | 2 colours (Artisan Cocoa, Vanilla Morning) | All 10 colours |
+| Money reports | Basic totals (orders, income, pending money) | Everything, plus average order value, collection rate, sales charts, and a list of people who still have to pay |
+| Menu, customers, WhatsApp bills, backup | Yes | Yes |
+| Works without internet | Yes | Yes |
 
-- **Active Orders Summary**: Shows pending, baking, ready for pickup, and delivered order counts.
-- **Financial Metrics**: Real-time total revenue and total balance pending collection.
-- **Orders Due Today Alert**: Displays orders scheduled for delivery today.
-- **Explicit Booking & Delivery Dates**: Displays both **Booking Date** and **Delivery Date** clearly on every active order card.
-- **Low Stock Banner**: Displays an urgent alert if raw ingredients or cake boxes drop below safety thresholds.
+- The free order count starts fresh on the 1st of every month. If you reach 15 orders, the app will ask you to go Pro to take the 16th order.
+- Changing or deleting an order never uses up your free count. Only brand-new orders count.
+- Your shop name, menu, customers, and past orders are never touched by the free limit.
 
----
+## 2. Getting the app on your phone
 
-## 4. Taking Orders & Delivery Notice Policy
+**From the Play Store (best way):**
 
-To create a new order, tap the **"Take New Order"** button on the Dashboard or Orders list:
+1. Open the **Play Store** on your phone.
+2. Search for **BakersNest**.
+3. Tap **Install**, then open the app.
 
-![New Customer Order Form](./Screenshot/06_new_order.png)
+**From a setup file (if someone sent you the file):**
 
-### Step 1: Order Channel & Delivery Schedule Policy
-1. Select the order channel: **WhatsApp (🟢)**, **Phone Call (🔵)**, or **Walk-in (🟣)**.
-2. **Delivery Notice Policy**:
-   - **Standard Policy (Default)**: Requires at least 1-day advance notice (default delivery date is set to Tomorrow).
-   - **⚡ Allow Same-Day Express Delivery Toggle**: Turn ON the `⚡ Allow Same-Day Express Delivery` switch to enable today's date for urgent express orders.
+1. Copy the file (for example `BakersNestIndia-v1.0.18`) to your phone.
+2. Open it with your **Files** app and tap it.
+3. If the phone asks, allow *"Install apps from unknown sources"* for the Files app.
+4. Tap **Install** and open the app.
 
-### Step 2: Customer Selection or Registration
-1. Search and select an existing customer from your directory, or enter details for a new customer (Name, WhatsApp Phone Number, Delivery Address, Dietary Notes).
+> Note: the **Pro** payment option only appears in the Play Store version of the app.
 
-![Paginated & Searchable Saved Client Picker](./Screenshot/07_saved_clients.png)
+## 3. First-time setup (do this once)
 
-### Step 3: Item Selection & Customizations
-1. Browse menu categories or search items.
-2. Select portion weight/variant (e.g., ½ KG, 1 KG, 1.5 KG, 2 KG, 250 g, 500 g, or custom sizes) and quantity.
-3. Tap **"+ Custom Item"** to add ad-hoc items on the fly.
-4. Enter piped message on cake (e.g. *"Happy Birthday Alex ❤️"*).
-5. Add customization decoration notes and extra charges if applicable.
+When you open the app for the first time, tap the **gear icon** (⚙️) at the top to open **Settings**. You will see boxes. Tap a box to open it.
 
-### Step 4: Advance Payment & Balance Calculation
-1. Enter advance amount paid and select payment mode (UPI, Cash, Card). The app automatically calculates the balance due.
-2. Tap **"Save & Send WhatsApp Receipt"**. The order is recorded in SQLite and WhatsApp launches with a pre-formatted itemized invoice!
+**A. Tell the app about your shop:**
 
----
+1. Open the **Shop Details & Branding** box.
+2. Type your **shop name**, owner name, phone number, and address.
+3. If your shop is fully eggless, keep the **100% Eggless Bakery Badge** switch ON. It shows a green badge on your bills.
+4. Tap **Save Shop Details**.
 
-## 5. Order Status Lifecycle & WhatsApp Receipts
+Your shop name and phone number will now appear on every bill you send. So check the spelling once.
 
-Each order progresses through 5 clear stages:
-1. **Received**: Initial booking confirmed.
-2. **Baking & Preparing**: Cake is in the oven. Tap *"Send 'Cake is Baking' Update"* to notify the customer on WhatsApp.
-3. **Ready for Pickup**: Cake is decorated and ready. Tap *"Send 'Order Ready' Alert"* to notify the customer.
-4. **Delivered**: Order handed over and final balance collected.
-5. **Cancelled**: Order cancelled.
+**B. Pick a colour for the app:**
 
-> **🎉 Bonus Action**: When an order's payment status is updated to **COMPLETED**, a new action button appears allowing you to instantly send a **"Payment Received - Thank You!"** appreciation alert to your customer via WhatsApp!
+1. Open the **Appearance** box.
+2. Tap a colour you like and it applies at once.
+3. Free users get two light colours: **Artisan Cocoa** and the bright **Vanilla Morning**. The other 8 colours show a small lock — tapping one takes you to the Pro box. Pro users get all 10, including the fresh green **Pistachio Mint**, the dark **Midnight Truffle**, and four soft light colours with a pale top bar: **Lemon Meringue**, **Blueberry Cream**, **Lavender Macaron** and **Peach Sorbet**.
 
-![Orders List Tracking](./Screenshot/02_orders.png)
+That is all the setup you need. The rest you learn as you use the app daily.
 
----
+## 4. Going Pro (one-time payment)
 
-## 6. Order Sorting & Filtering
+You pay **only once**. There is no monthly or yearly charge. After you pay, Pro stays on, even without internet.
 
-In the **Orders** tab, customize how your orders are sorted:
+1. Go to **Settings** and open the box named **BakersNest Pro**.
+2. Tap **Upgrade to Pro**. You will see the price on the button.
+3. Pay using Google Play (UPI, cards, and other options shown by Google Play all work).
+4. When the payment is done, you will see one **"Pro is active. Thank you!"** message. From then on, the box simply says **"Active • Thank you!"**.
+5. If the payment shows as **pending**, wait — Pro will switch on by itself once Google confirms the money.
 
-- **Sort Options**:
-  - 📅 **Delivery Date** (Default - earliest upcoming deliveries first)
-  - 🔢 **Order ID** (Latest order numbers first)
-  - 💰 **Total Amount** (Highest value orders first)
-  - ⏳ **Balance Due** (Highest unpaid balances first)
-- **Status Filter Chips**: Quick filter by *All*, *Received*, *Baking*, *Ready*, *Delivered*, or *Cancelled*.
+**If you change your phone:**
 
----
+1. Install BakersNest on the new phone and open **Settings → BakersNest Pro**.
+2. Tap **Restore purchase** while logged in to the same Google account you paid with.
+3. Your Pro will come back. You never pay twice.
 
-## 7. Financial Reports & Category Revenue Analytics
+**If something goes wrong while paying:**
 
-Go to the **Reports** tab to review your bakery financials:
-
-![Financial Analytics & Revenue Reports](./Screenshot/03_reports.png)
-
-- **Primary KPIs**: Total Orders, Total Revenue, Total Pending Balance.
-- **Advanced Metrics**: **Average Order Value (AOV)** & **Payment Collection Rate (%)**.
-- **Sales by Bakery Category**: Revenue breakdown with visual progress bars across product categories (*Classic Cakes, Premium Collection, Brownies, Cookies, etc.*).
-- **Period Comparison**: Side-by-side revenue and order volume comparison for Today, This Month, and This Year.
-- **Pending Payments Directory**: Track orders with unpaid balances (`balanceDue > 0`) with 1-tap WhatsApp payment reminders.
+- The app will show the reason on the screen, for example *"Google Play is unavailable right now"*.
+- Just check your internet and tap **Retry**. You are never charged for a failed payment.
 
 ---
 
-## 8. Menu Catalog & Custom Portion Sizes
+## 5. Step 1: Add your menu
 
-Go to the **Menu** tab to view and manage your product catalog:
+Before taking orders, add the items you sell. Tap the **Menu** tab at the bottom.
 
-![Menu Catalog Screen](./Screenshot/04_menu.png)
+1. Tap **+ Add Category** and make groups like *Custom Cakes*, *Cupcakes*, *Brownies*, *Breads*.
+2. Open a group and tap **+ Add Item**.
+3. Type the item name and its price.
+4. Choose how you sell it: **by weight** (for example 0.5 kg, 1 kg cakes) or **by piece** (for example 1 cupcake, a box of 6).
+5. If the item is eggless, mark it — customers can see the mark.
 
-- **Unlimited Custom Portions**: Add unlimited custom portion sizes and prices (e.g. *1.5 KG, 2 KG, 6-Inch, 8-Inch, Box of 6*) to any menu item.
-- **Preset Size Quick Chips**: 1-tap preset chips for 250 g, 500 g, ½ KG, 1 KG, 1.5 KG, and 2 KG.
-- **Visual Item Badges & In-Stock Toggles**: Category icons, 100% eggless badges, seasonal rate flags, and availability switches.
+Do this once for everything you sell. Later, taking an order is just tapping items from this list.
+
+## 6. Step 2: Take an order
+
+Tap the big **Take New Order** button on the home screen (or the round **+** button on the **Orders** tab).
+
+1. **Customer:** pick a saved customer, or type a new name and phone number. New customers get saved by themselves.
+2. **Items:** tap items from your menu. You can change the weight or quantity and the price for that order only — your menu stays unchanged.
+3. **Date:** set the **delivery date**. Same-day delivery needs the express switch turned on.
+4. **Money:** type the total, any discount, and how much **advance** the customer is paying now. The app works out the **balance** (what is still left to collect) by itself.
+5. Tap **Save Order**.
+
+If you are on the Free plan and this is your 16th order of the month, the app will show a **"Monthly free limit reached"** box with an **Upgrade to Pro** button instead of saving.
+
+## 7. Step 3: Move the order through its stages
+
+Every order moves through simple stages. Open the order and tap the next stage button:
+
+```
+Received → Preparing / Baking → Ready to Deliver → Delivered
+```
+
+- If an order is cancelled, mark it **Cancelled**. It stays in your records but is kept out of your income totals.
+- The home screen shows **Active Orders** (orders not yet delivered), **Due Today** (deliveries for today), and **Total Revenue** at a glance.
+
+## 8. Step 4: Send the bill on WhatsApp
+
+1. Open the order and tap **Send Receipt via WhatsApp**.
+2. Pick **WhatsApp** or **WhatsApp Business**.
+3. The app writes a neat bill for you — shop name, items, advance paid, balance left — and opens WhatsApp ready to send. Just press send there.
+
+The customer gets a clean, professional bill with your shop name on it. You need internet only for this sending step.
+
+## 9. Step 5: Collect the remaining payment
+
+When the customer pays the balance:
+
+1. Open the order and record the payment received.
+2. The app can send a **"Payment Received — Thank You!"** message to the customer.
+3. If someone has not paid yet, Pro users can open **Reports**, find the person in the pending-payments list, and tap **WhatsApp Reminder** to send a polite reminder in one tap.
+
+## 10. Your customers list
+
+- Go to **Settings → Customer Directory** and tap **Client CRM** to see everyone who ever ordered.
+- Tap a customer to see their phone number and full order history, or to call or message them.
+- You never need to type the same customer twice — picking a saved customer fills their details into the new order.
+
+## 11. Your daily summary and money reports
+
+Tap the **Reports** tab.
+
+**Everyone (Free and Pro) sees:**
+
+- Total orders, total income, and total pending balance.
+- A chart of your top-selling items.
+
+**Only Pro sees (the rest shows an "Upgrade to Pro" card):**
+
+- **Average order value** — how much one order brings on average.
+- **Collection rate** — how much of your money you have actually collected.
+- **Sales charts** — which months and which item groups (cakes, brownies, cookies) earn the most.
+- **Pending-payments list** — who still owes you money, with a one-tap WhatsApp reminder button.
+
+## 12. Changing colours and message words
+
+**Colours:** Settings → **Appearance**. Tap any colour to apply it. Locked colours need Pro. The colour you pick applies to every screen, including Orders. If you like a bright, airy look, try one of the light colours (Lemon Meringue, Blueberry Cream, Lavender Macaron, Peach Sorbet).
+
+**Message words:** Settings → **WhatsApp Templates**. Tap the name of the message you want (for example *Order Receipt* or *Payment Reminder*) — only that one opens, so there is no long scrolling. You can change any text in simple words and tap **Save Templates**. If you mess up, tap **Reset to Defaults** to bring back the original words.
+
+**Orders per page:** in the **Appearance** box you can also choose how many orders fit on one screen of the Orders and Menu lists.
+
+## 13. Keeping your data safe (backup)
+
+Your data lives only on your phone. If the phone is lost or the app is removed, your data goes with it — unless you saved a backup file. Do this regularly.
+
+**To save a backup:**
+
+1. Go to **Settings → Backup & Restore**.
+2. Tap **Export SQL Script (.sql)** or **Export CSV Spreadsheet (.csv)**.
+3. Choose where to keep it, for example your Downloads folder or Google Drive. The file name carries the date, so you know which is the newest.
+
+**To bring your data back (for example on a new phone):**
+
+1. Install the app on the new phone.
+2. Copy your backup file to the new phone.
+3. Go to **Settings → Backup & Restore → Select Backup File (.sql / .csv)** and pick the file.
+4. The app will ask **"Restore Database Backup?"** — tap **Restore Now**.
+
+**Please be careful with "Clear Data & Reset":** Settings has a **Clear Data & Reset** box that deletes all orders and money records. Your menu and customers stay, but deleted orders cannot come back. Only use it if you really want a fresh start.
+
+## 14. Common questions
+
+**Do I need internet to use the app?**
+No. Orders, menu, customers, and reports all work offline. You need internet only for sending WhatsApp messages, paying for Pro, and restoring a purchase.
+
+**What happens when my 15 free orders finish?**
+The count starts fresh on the 1st of every month. To take more orders in the same month, go Pro (one-time payment, unlimited forever).
+
+**I typed a wrong item or price in an order. What now?**
+Just open the order and edit it. Editing and deleting never use up your free orders.
+
+**I bought a new phone. How do I move everything?**
+Save a backup file from the old phone (see section 13), copy it to the new phone, and restore it there. Then tap **Restore purchase** in the Pro box with the same Google account to bring back Pro.
+
+**A customer says they did not get my WhatsApp bill. What do I do?**
+Check that WhatsApp is installed on your phone and that you pressed send inside WhatsApp. You can re-open the order and send the bill again any number of times.
+
+**Can the app see all my contacts?**
+No. When you tap the phonebook button, your phone's own contact list opens and you tap the number you want. The app gets only that one name and number, nothing else. It never asks for permission to read your contacts. If a person has two numbers, both are shown, so just tap the right one.
+
+**Sometimes the app asks me to rate it on Google Play. Will it keep asking?**
+No. It asks at most once a month, on a random day, and you can simply close it. Rating is optional and never affects how the app works. If you want to leave a review yourself, go to Settings → About → **Rate us on Google Play**.
+
+**How do I change my shop name or phone number later?**
+Settings → **Shop Details & Branding**, change what you want, and tap **Save Shop Details**. New bills will use the new details.
 
 ---
 
-## 9. Inventory Stock & Low Stock Alerts
-
-Go to **Settings ➔ Bakery Stock** (or Home Low Stock banner) to track raw materials and packaging:
-
-- **Categories**: Ingredients (Flour, Cocoa, Chocolate), Dairy (Whipping Cream, Butter), Toppings (Biscoff, Nutella), Packaging (½ KG / 1 KG Window Boxes, Gift Boxes).
-- **Stock Adjustments**: Tap `+` or `-` to update physical quantities.
-- **Threshold Alerts**: Items below `minThreshold` trigger automatic low-stock warning banners on the main Dashboard.
-
----
-
-## 10. Customer Directory & CRM
-
-Go to **Settings ➔ Client CRM** to manage customer records:
-
-- Search customers instantly by name or phone number.
-- View total orders placed and total spent per customer.
-- One-tap native phone call dialer and WhatsApp chat launcher.
-
----
-
-## 11. Shop Profile & Branding Settings
-
-Go to **Settings** to customize your bakery profile:
-
-![Shop Settings & Backup Hub](./Screenshot/05_settings.png)
-
-- **Shop Details**: Shop Name, Tagline, Owner Name, WhatsApp Contact Phone, Email Address, Full Shop Address, FSSAI License Number, and GSTIN.
-- **100% Eggless Badge**: Enable or disable the green eggless indicator across the app top bar and receipts.
-
----
-
-## 12. Database Backup & Intelligent Restore (SQL / CSV / JSON)
-
-Keep your data safe with multi-format backup tools in **Settings ➔ Database Backup & Restore**:
-
-### Exporting Backups:
-1. **Export SQL Script (.sql)**: Standard SQL `INSERT INTO` statements.
-2. **Export CSV Spreadsheet (.csv)**: Multi-section CSV file compatible with Excel & Google Sheets.
-3. **Export JSON Document (.json)**: Structured JSON document.
-
-### Restoring Backups:
-1. Tap **"Restore From Backup"** and select any `.sql`, `.csv`, or `.json` file.
-2. The app **automatically detects the format** by inspecting file header content and restores all database records safely!
-
----
-
-## 13. 12 Bakery Color Themes
-
-In **Settings ➔ App Color Themes**, choose from 12 bakery color palettes with 3-color swatch previews:
-
-1. 🍫 **Artisan Cocoa** *(Default)*: Warm deep artisan cocoa, caramel, and cream.
-2. 🍓 **Strawberry Shortcake**: Delicate rose pink & berry cream.
-3. 👑 **Royal Red Velvet**: Deep red velvet cocoa & cream cheese.
-4. 🍯 **Golden Vanilla**: Deep honey amber, baked golden pastry, and warm cream.
-5. 🧈 **Salted Caramel**: Rich butterscotch & burnt caramel cream.
-6. 🍵 **Pistachio Matcha**: Fresh green tea forest, pistachio mint, and light cream.
-7. 🌲 **Emerald Mint**: Dark chocolate & peppermint bark.
-8. 🍋 **Lemon Chiffon**: Sunlit citrus yellow & fresh vanilla.
-9. 🪻 **Lavender Earl Grey**: Boutique Earl Grey tea & lavender bloom.
-10. 🫐 **Blueberry Macaron**: Soft lavender blueberry & sweet cream.
-11. 🍑 **Peach Cobbler**: Warm apricot peach & cinnamon bake.
-12. 🌙 **Midnight Truffle**: Gold amber & dark truffle mode.
-
----
-
-## 💡 Support & Feedback
-
-Thank you for choosing **Ovenly Bytes**! For custom feature requests or queries, visit the settings menu or reach out to your app developer.
-
-*Freshly Baked With Love ❤️ • Ovenly Bytes Version 1.0.0*
+*Made with ❤️ for home bakers by the BakersNest Team.*
